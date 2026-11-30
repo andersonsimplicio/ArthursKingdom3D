@@ -19,17 +19,22 @@ public CrabAI(float detectionRadius, float attackRange,float attackCoolDown){
     this.lastAttackTime = -attackCoolDown;
 }
 
-public void Evaluate(float distanceToPlayer, float currentTime){
-    if (!IsPlayerVisible){
-        if (distanceToPlayer <=detectionRadius){
+public void Evaluate(float distanceToPlayer, float currentTime, bool isPlayerDead)
+{
+    if (!IsPlayerVisible)
+    {
+        if (distanceToPlayer <= detectionRadius)
+        {
             IsPlayerVisible = true;
             OnPlayerSpotted?.Invoke();
         }
         return;
-    }   
-    if(distanceToPlayer <= attackRange && (currentTime - lastAttackTime) >= attackCoolDown && !Player.Instance._playerHeath.IsDead){
-            lastAttackTime = currentTime;
-            OnAttackTriggered?.Invoke();
-    }     
- }
+    }
+
+    if (distanceToPlayer <= attackRange && (currentTime - lastAttackTime) >= attackCoolDown && !isPlayerDead)
+    {
+        lastAttackTime = currentTime;
+        OnAttackTriggered?.Invoke();
+    }
+}
 }

@@ -9,7 +9,10 @@ public class PlayerHealth : MonoBehaviour
    [SerializeField] bool isDead;
    [SerializeField] GameObject gameOverPanel;
 
-
+   public int _life
+    {
+        get{return life;}
+    } 
    public bool IsDead
    {
         get{ return isDead;}

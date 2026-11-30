@@ -29,19 +29,28 @@ public class Crab : Enemy
         if (clawHitBox != null) clawHitBox.Damage = damage;
     }
 
-    private void Update()
+   private void Update()
     {
         if (Player.Instance == null) return;
 
         distance = Vector3.Distance(transform.position, Player.Instance.transform.position);
-        
+
         if (ai.IsPlayerVisible)
         {
             RotationTowarsPlayer();
         }
 
-        // O Update apenas entrega os dados atuais para o cérebro decidir
-        ai.Evaluate(distance, Time.time);
+            bool isPlayerDead = Player.Instance._playerHeath != null && Player.Instance._playerHeath.IsDead;
+            ai.Evaluate(distance, Time.time, isPlayerDead);
+        }
+
+
+    public void SetHitBox(EnemyDamageHitBox hitBox) => clawHitBox = hitBox;
+    public void EnableClawHitBox() { 
+        if (clawHitBox != null) clawHitBox.GetComponent<Collider>().enabled = true;
+     }
+    public void DisableClawHitBox() {
+         if (clawHitBox != null) clawHitBox.GetComponent<Collider>().enabled = false;
     }
 
     private void ShowAlert()

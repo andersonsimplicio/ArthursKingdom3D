@@ -28,11 +28,10 @@ public class PlayerTest
     [UnityTest]
     public IEnumerator Start_QuandoIncia_DefineSingletonEVelocidadePadrao()
     {
-        yield return null;
-
         Assert.AreEqual(player, Player.Instance);
         Assert.AreEqual(3.0f, player._movimentSpeed);
         Assert.IsFalse(player.isPause);
+         yield return null;
     }
 
     [UnityTest]
