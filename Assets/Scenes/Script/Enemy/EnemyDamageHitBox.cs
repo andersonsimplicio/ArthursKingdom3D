@@ -14,6 +14,7 @@ public class EnemyDamageHitBox : MonoBehaviour{
         if(other.CompareTag("Player"))
         {
             other.GetComponent<PlayerHealth>().TakeDamege(damage);
+            
         }
     }
 }

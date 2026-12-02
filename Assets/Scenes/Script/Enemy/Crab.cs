@@ -1,3 +1,4 @@
+using System.Diagnostics;
 using UnityEngine;
 
 public class Crab : Enemy
@@ -47,11 +48,19 @@ public class Crab : Enemy
                 Vector3 direction = (Player.Instance.transform.position - transform.position);
                 direction.y = 0;
                 rigidbody.MovePosition(rigidbody.position+direction*moveSpeed*Time.fixedDeltaTime);
+
+            }
+            else
+            {
+                animator.SetFloat(speedHash,0);
+
             }
         }
+
         if(distance > detectionRadius){
             ai.IsPlayerVisible = false;
             animator.SetFloat(speedHash,0);
+            return;
         }
         bool isPlayerDead = Player.Instance._playerHeath != null && Player.Instance._playerHeath.IsDead;
         ai.Evaluate(distance, Time.time, isPlayerDead);
@@ -68,12 +77,11 @@ public class Crab : Enemy
 
     private void ShowAlert()
     {
-        Debug.Log("Viu o Jogador");
         if (AlertCanva == null) return;
+        GameObject alert = Instantiate(AlertCanva);
+        alert.GetComponent<EnemyAlertFollow>().target_ = transform;
+        Destroy(alert, 1f);
 
-        GameObject alert = Instantiate(AlertCanva, transform.position + new Vector3(-2f, 1f, -2f), transform.rotation);
-        if (Camera.main != null) alert.transform.forward = Camera.main.transform.forward;
-        Destroy(alert, 2f);
     }
 
     private void RotationTowarsPlayer()
@@ -89,12 +97,12 @@ public class Crab : Enemy
 
     public override void Attack()
     {
+        
         if (animator != null) animator.SetTrigger(attackHash);
     }
 
     public override void Death()
     {
-        Debug.Log("Inimigo Morreu!!!");
         base.Death();
         if (animator != null) animator.SetTrigger(dieHash);
         enabled = false;

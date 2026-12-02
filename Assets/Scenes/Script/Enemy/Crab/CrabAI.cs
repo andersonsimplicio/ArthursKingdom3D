@@ -4,6 +4,8 @@ using System;
 public class CrabAI{
 
 public bool IsPlayerVisible {get; set;}
+
+
 private readonly float detectionRadius;
 private readonly float attackRange;
 private readonly float attackCoolDown;
@@ -27,7 +29,7 @@ public void Evaluate(float distanceToPlayer, float currentTime, bool isPlayerDea
         if (distanceToPlayer <= detectionRadius)
         {
             IsPlayerVisible = true;
-            OnPlayerSpotted?.Invoke();
+            OnPlayerSpotted?.Invoke(); 
         }
         return;
     }

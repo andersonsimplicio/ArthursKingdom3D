@@ -8,6 +8,7 @@ public class PlayerHealth : MonoBehaviour
    [SerializeField] Player player;
    [SerializeField] bool isDead;
    [SerializeField] GameObject gameOverPanel;
+   [SerializeField] GameObject playerHitFx;
 
    public int _life
     {
@@ -30,6 +31,9 @@ public class PlayerHealth : MonoBehaviour
 
     public void TakeDamege(int damage){ 
         life-=damage;
+        Player.Instance.ShakeCamera();
+        GameObject hitEffect = Instantiate(playerHitFx,transform.position + new Vector3(0,1f,0) ,transform.rotation);
+        Destroy(hitEffect,1f);         
 
         if(life <= 0){
             Death();
