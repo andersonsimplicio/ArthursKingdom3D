@@ -37,6 +37,7 @@ public class PlayerHealth : MonoBehaviour
         else{
             //Toma Hit
             player.Animator.SetTrigger(attackHit);
+            StartCoroutine(DelayHit());
         }
 
    }
@@ -49,6 +50,14 @@ public class PlayerHealth : MonoBehaviour
          player._playerHeath.isDead = true;
          StartCoroutine(DelayeGameOver());
     }
+
+    IEnumerator DelayHit()
+    {
+        player.isPause = true;
+        yield return new WaitForSeconds(0.5f);
+        player.isPause = false;
+    }
+
     IEnumerator DelayeGameOver()
     {
         yield return new WaitForSeconds(1.0f);

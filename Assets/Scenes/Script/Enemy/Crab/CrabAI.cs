@@ -3,7 +3,7 @@ using System;
 
 public class CrabAI{
 
-public bool IsPlayerVisible {get; private set;}
+public bool IsPlayerVisible {get; set;}
 private readonly float detectionRadius;
 private readonly float attackRange;
 private readonly float attackCoolDown;
@@ -21,6 +21,7 @@ public CrabAI(float detectionRadius, float attackRange,float attackCoolDown){
 
 public void Evaluate(float distanceToPlayer, float currentTime, bool isPlayerDead)
 {
+
     if (!IsPlayerVisible)
     {
         if (distanceToPlayer <= detectionRadius)

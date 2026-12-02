@@ -6,12 +6,14 @@ public class Crab : Enemy
     [SerializeField] float attackRange = 1.5f;
     [SerializeField] float attackCoolDown = 2f;
     [SerializeField] float rotationSpeed = 1f;
+    [SerializeField] float moveSpeed = 0.3f;
     [SerializeField] GameObject AlertCanva;
     [SerializeField] float distance;
     [SerializeField] EnemyDamageHitBox clawHitBox;
 
     private static readonly int dieHash = Animator.StringToHash("Die");
     private static readonly int attackHash = Animator.StringToHash("Attack");
+    private static readonly int speedHash = Animator.StringToHash("Speed");
 
     private CrabAI ai;
 
@@ -38,11 +40,22 @@ public class Crab : Enemy
         if (ai.IsPlayerVisible)
         {
             RotationTowarsPlayer();
-        }
 
-            bool isPlayerDead = Player.Instance._playerHeath != null && Player.Instance._playerHeath.IsDead;
-            ai.Evaluate(distance, Time.time, isPlayerDead);
+            if(distance > attackRange)
+            {
+                animator.SetFloat(speedHash,1);
+                Vector3 direction = (Player.Instance.transform.position - transform.position);
+                direction.y = 0;
+                rigidbody.MovePosition(rigidbody.position+direction*moveSpeed*Time.fixedDeltaTime);
+            }
         }
+        if(distance > detectionRadius){
+            ai.IsPlayerVisible = false;
+            animator.SetFloat(speedHash,0);
+        }
+        bool isPlayerDead = Player.Instance._playerHeath != null && Player.Instance._playerHeath.IsDead;
+        ai.Evaluate(distance, Time.time, isPlayerDead);
+    }
 
 
     public void SetHitBox(EnemyDamageHitBox hitBox) => clawHitBox = hitBox;

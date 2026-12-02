@@ -40,7 +40,7 @@
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        movimentSpeed = 3.0f;
+        movimentSpeed = 10.0f;
         controller = GetComponent<CharacterController>();
         animator = GetComponent<Animator>();
         isPause = false;

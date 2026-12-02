@@ -909,9 +909,9 @@ AnimatorStateTransition:
   m_Mute: 0
   m_IsExit: 0
   serializedVersion: 3
-  m_TransitionDuration: 0.25
+  m_TransitionDuration: 0.1
   m_TransitionOffset: 0
-  m_ExitTime: 0.46428573
+  m_ExitTime: 0.23
   m_HasExitTime: 1
   m_HasFixedDuration: 1
   m_InterruptionSource: 0
@@ -1209,7 +1209,7 @@ AnimatorStateMachine:
     m_Position: {x: -810, y: 180, z: 0}
   - serializedVersion: 1
     m_State: {fileID: 6113648927980037660}
-    m_Position: {x: -570, y: 20, z: 0}
+    m_Position: {x: -550, y: 30, z: 0}
   m_ChildStateMachines: []
   m_AnyStateTransitions:
   - {fileID: 2952958972820220823}
