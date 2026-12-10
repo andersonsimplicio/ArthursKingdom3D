@@ -6,6 +6,7 @@
     public class Player : MonoBehaviour
     {
         [SerializeField] float movimentSpeed;
+        
         [SerializeField] float rotationSpeed = 10f;
         [SerializeField] float gravity=-9.8f;
         [SerializeField] float jump=1.2f;
@@ -17,6 +18,7 @@
         [SerializeField] private ParticleSystem slashFx;
         [SerializeField] CinemachineImpulseSource impulseSource;
         public bool isPause;
+        [SerializeField] bool isPaused;
         [SerializeField] PlayerHealth playerHealth;
 
 
@@ -59,9 +61,14 @@
             if(animator!=null) animator.SetFloat(speedHash,0f);
             return;
         }
+
+        if(!isPaused)
+        {
            Move();
            Attack();
            UpdateAttackState();
+        }
+     
     }
 
     public float _movimentSpeed
